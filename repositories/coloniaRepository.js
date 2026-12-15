@@ -8,7 +8,7 @@
  */
 
 const axios = require('axios');
-const URL = 'http://localhost:4040';
+const URL = process.env.API_URL || 'http://localhost:4040';
 
 // Se crea una instancia de Axios con la URL base para reutilizar en todas las peticiones
 const instance = axios.create({
