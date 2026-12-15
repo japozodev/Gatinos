@@ -136,15 +136,8 @@ exports.listarPorColonia = async (req, res) => {
     // Obtiene el ID de la colonia desde los parámetros de la URL
     const coloniaId = req.params.coloniaId;
 
-     // Llama al servicio para obtener los gatos de la colonia
-    const gatos = await gatoService.listarGatosPorColonia(coloniaId);
-
-    // Renderiza la vista de la colonia con los gatos listados
-    res.render('colonias/colonia', {
-      title: 'Gatos de la colonia',
-      gatos: gatos,  
-      css: '<link rel="stylesheet" href="/css/gatos.css">'
-    });
+    // Los gatos de una colonia se ven en su ficha, que ya los lista
+    res.redirect(`/colonias/${encodeURIComponent(coloniaId)}`);
 
   } catch (error) {
     console.error("Error al obtener gatos de la colonia: ", error.message);
